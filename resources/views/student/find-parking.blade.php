@@ -52,6 +52,58 @@
     .empty { text-align: center; color: var(--text-muted); padding: 26px; }
 
     @media (max-width: 1000px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    /* Phone-only pieces, hidden on desktop */
+    .map-pins, .lot-list { display: none; }
+
+    /* ================= Phone view (under 1000px) ================= */
+    @media (max-width: 1000px) {
+        .page-title { font-size: 22px; font-weight: 800; }
+        .page-sub { font-size: 13px; color: var(--text-muted); margin-bottom: 14px; }
+
+        /* Search: 44px pill */
+        .search-box { margin-bottom: 12px; }
+        .search-box svg { left: 16px; width: 18px; height: 18px; }
+        .search-box input { height: 44px; padding: 0 16px 0 42px; border-radius: 22px; font-size: 14px; }
+
+        /* Chips: one row that scrolls sideways */
+        .chips { flex-wrap: nowrap; gap: 8px; overflow-x: auto; margin: 0 -20px 14px; padding: 0 20px;
+                 scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+        .chips::-webkit-scrollbar { display: none; }
+        .chip { flex-shrink: 0; white-space: nowrap; padding: 8px 14px; border: 1px solid var(--border); border-radius: 999px;
+                background: var(--card); color: var(--navy); font-size: 12.5px; font-weight: 600; }
+        .chip.active { background: var(--navy); border-color: var(--navy); color: var(--white); }
+
+        .grid-2 { gap: 16px; }
+
+        /* Map: HTML pins over the drawing, sized in real pixels */
+        .map { position: relative; border-radius: 16px; }
+        .map .svg-pin { display: none; }
+        .map-pins { display: block; position: absolute; inset: 0; }
+        .map-pin { position: absolute; display: flex; align-items: center; gap: 5px; padding: 4px 8px 4px 6px;
+                   background: var(--card); border: 1px solid var(--border); border-radius: 8px;
+                   box-shadow: var(--shadow-card); color: var(--text); text-decoration: none; white-space: nowrap; }
+        .map .map-pin-icon { flex-shrink: 0; width: 14px; height: 18px; color: var(--success); }
+        .map-pin-icon circle { fill: var(--white); }
+        .map-pin strong { display: block; font-size: 12px; font-weight: 700; line-height: 1.2; }
+        .map-pin small { display: block; font-size: 10px; line-height: 1.2; }
+        .map-pin.low { background: var(--error-bg); border-color: rgba(var(--primary-rgb), .3); }
+        .map .map-pin.low .map-pin-icon { color: var(--error); }
+
+        /* Lots: list card instead of the table */
+        .lots { display: none; }
+        .lot-list { display: block; padding: 0; border-radius: 16px; overflow: hidden; }
+        .lot-list h2 { margin: 0; padding: 14px 16px; font-size: 14px; font-weight: 700; border-bottom: 1px solid var(--border); }
+        .lot-row { display: flex; align-items: center; justify-content: space-between; gap: 12px;
+                   padding: 12px 16px; border-bottom: 1px solid var(--border); }
+        .lot-row:last-child { border-bottom: 0; }
+        .lot-row strong { display: block; font-size: 14px; font-weight: 700; }
+        .lot-row span { display: block; font-size: 12px; color: var(--text-muted); }
+        .lot-row .lot-badge { flex-shrink: 0; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600;
+                              background: var(--success-bg); color: var(--success); }
+        .lot-row .lot-badge.low { background: var(--warning-bg); color: var(--warning); }
+        .lot-list .empty { margin: 0; font-size: 13px; }
+    }
 </style>
 
 <h1 class="page-title">Find Parking</h1>
@@ -60,7 +112,8 @@
 {{-- Search by space number or lot name (FR-03) --}}
 <form method="GET" action="{{ route('student.find-parking') }}" class="search-box">
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8"/></svg>
-    <input type="text" name="search" value="{{ $search }}" placeholder="Search by space number or lot name...">
+    <input type="text" name="search" value="{{ $search }}" placeholder="Search by space number or lot name..."
+           data-desktop-placeholder="Search by space number or lot name..." data-phone-placeholder="Space number or lot name...">
     @if ($campus) <input type="hidden" name="campus" value="{{ $campus }}"> @endif
 </form>
 
@@ -82,6 +135,14 @@
         if ($lot->total > 0 && $lot->available / $lot->total < 0.3) return ['Low Availability', 'st-amber'];
         return ['Available', 'st-green'];
     };
+
+    // Phone view: lots that match the search (by lot name, or a matching space in the lot)
+    $needle = mb_strtolower($search);
+    $phoneLots = $search === '' ? $lots : $lots->filter(fn ($lot) =>
+        str_contains(mb_strtolower($lot->lot_name), $needle) || $spaces->contains('lot_id', $lot->lot_id));
+
+    // Phone view: "Low availability" when under 20% of the spaces are free
+    $isLow = fn ($lot) => $lot->total == 0 || $lot->available / $lot->total < 0.2;
 @endphp
 
 <div class="grid-2">
@@ -110,7 +171,7 @@
                         [$x, $y] = $pins[$lot->lot_name];
                         $low = $statusOf($lot)[1] !== 'st-green';
                     @endphp
-                    <a href="{{ route('student.find-parking', ['search' => $lot->lot_name]) }}">
+                    <a href="{{ route('student.find-parking', ['search' => $lot->lot_name]) }}" class="svg-pin">
                         <g class="pin {{ $low ? 'low' : '' }}">
                             <rect x="{{ $x }}" y="{{ $y }}" width="140" height="58" rx="8" class="pin-box" stroke-width="2"/>
                             <path d="M{{ $x + 26 }} {{ $y + 46 }} c-10 -12 -14 -18 -14 -24 a14 14 0 0 1 28 0 c0 6 -4 12 -14 24z"
@@ -123,6 +184,26 @@
                 @endif
             @endforeach
         </svg>
+
+        {{-- Phone view: pins as small labels over the map (filtered by campus and search) --}}
+        <div class="map-pins">
+            @foreach ($phoneLots as $lot)
+                @if (isset($pins[$lot->lot_name]))
+                    @php [$x, $y] = $pins[$lot->lot_name]; @endphp
+                    <a href="{{ route('student.find-parking', array_filter(['campus' => $campus, 'search' => $lot->lot_name])) }}"
+                       class="map-pin {{ $isLow($lot) ? 'low' : '' }}"
+                       style="left: {{ round($x / 580 * 100, 2) }}%; top: {{ round($y / 330 * 100, 2) }}%;">
+                        <svg class="map-pin-icon" width="14" height="18" viewBox="0 0 24 30" fill="currentColor" aria-hidden="true">
+                            <path d="M12 0C5.4 0 0 5.2 0 11.7 0 20.5 12 30 12 30s12-9.5 12-18.3C24 5.2 18.6 0 12 0z"/><circle cx="12" cy="11.5" r="4.5"/>
+                        </svg>
+                        <span>
+                            <strong>{{ $lot->lot_name }}</strong>
+                            <small>{{ $lot->available }} Available</small>
+                        </span>
+                    </a>
+                @endif
+            @endforeach
+        </div>
     </div>
 
     {{-- Lots with today's availability (FR-02) --}}
@@ -145,6 +226,26 @@
         </table>
         </div>
     </div>
+
+    {{-- Phone view: lots as a list card (filtered by campus and search) --}}
+    <div class="lot-list card">
+        <h2>Available Lots (Today)</h2>
+        @forelse ($phoneLots as $lot)
+            <div class="lot-row">
+                <div>
+                    <strong>{{ $lot->lot_name }}</strong>
+                    <span>{{ $lot->available }} of {{ $lot->total }} spaces free</span>
+                </div>
+                @if ($isLow($lot))
+                    <span class="lot-badge low">Low availability</span>
+                @else
+                    <span class="lot-badge">Available</span>
+                @endif
+            </div>
+        @empty
+            <p class="empty">No lots found.</p>
+        @endforelse
+    </div>
 </div>
 
 {{-- Search results --}}
@@ -166,4 +267,17 @@
         @endif
     </div>
 @endif
+
+<script>
+    // Shorter search placeholder on phones
+    (function () {
+        const input = document.querySelector('.search-box input[name="search"]');
+        const phone = window.matchMedia('(max-width: 1000px)');
+        function setPlaceholder() {
+            input.placeholder = phone.matches ? input.dataset.phonePlaceholder : input.dataset.desktopPlaceholder;
+        }
+        setPlaceholder();
+        phone.addEventListener('change', setPlaceholder);
+    })();
+</script>
 @endsection
