@@ -3,53 +3,49 @@
 @section('title', 'Log in')
 
 @section('content')
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-
 <style>
-    body { background: #eef1f5; font-family: 'Plus Jakarta Sans', Arial, sans-serif; }
-
     .login-page { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
 
     .login-card { width: 100%; max-width: 1180px; min-height: 560px; display: grid;
                   grid-template-columns: 1fr 1fr; border-radius: 22px; overflow: hidden;
-                  box-shadow: 0 10px 40px rgba(12, 36, 66, .12); background: #f3f5f8; }
+                  box-shadow: 0 10px 40px rgba(var(--navy-rgb), .12); background: var(--card); }
 
     /* Left side: photo with dark blue overlay */
-    .login-hero { position: relative; color: #fff; padding: 36px 56px;
-                  background: linear-gradient(180deg, rgba(14, 52, 102, .95) 0%, rgba(14, 52, 102, .75) 40%, rgba(14, 52, 102, 0) 70%),
-                              url('{{ asset('images/parking.jpg') }}') center bottom / cover no-repeat, #0e3466; }
+    .login-hero { position: relative; color: var(--white); padding: 36px 56px;
+                  background: linear-gradient(180deg, rgba(var(--navy-rgb), .95) 0%, rgba(var(--navy-rgb), .75) 40%, rgba(var(--navy-rgb), 0) 70%),
+                              url('{{ asset('images/parking.jpg') }}') center bottom / cover no-repeat, var(--navy); }
     .login-hero .logo { height: 60px; margin-bottom: 26px; }
-    .login-hero h1 { color: #fff; font-size: 42px; font-weight: 700; line-height: 1.25; margin: 0 0 14px; }
+    .login-hero h1 { color: var(--white); font-size: 42px; font-weight: 700; line-height: 1.25; margin: 0 0 14px; }
     .login-hero p { font-size: 22px; line-height: 1.45; margin: 0; max-width: 460px; }
 
     /* Right side: form */
     .login-form { display: flex; flex-direction: column; justify-content: center; padding: 48px 80px; }
-    .login-form h2 { color: #0c2a4a; font-size: 32px; font-weight: 700; margin: 0 0 8px; }
-    .login-form .hint { color: #5b6878; font-size: 17px; margin: 0 0 26px; }
+    .login-form h2 { color: var(--text); font-size: 32px; font-weight: 700; margin: 0 0 8px; }
+    .login-form .hint { color: var(--text-muted); font-size: 17px; margin: 0 0 26px; }
 
     .input-wrap { position: relative; margin-bottom: 18px; }
-    .input-wrap .icon { position: absolute; left: 22px; top: 50%; transform: translateY(-50%); color: #4a5565; }
+    .input-wrap .icon { position: absolute; left: 22px; top: 50%; transform: translateY(-50%); color: var(--text-muted); }
     .input-wrap input { width: 100%; height: 64px; padding: 0 60px 0 60px; font-family: inherit; font-size: 17px;
-                        color: #0c2a4a; background: #fff; border: 2px solid #e1e6ec; border-radius: 32px; outline: none; }
-    .input-wrap input::placeholder { color: #6b7684; }
-    .input-wrap input:focus { border-color: #0e3466; }
+                        color: var(--text); background: var(--card); border: 1.5px solid var(--input-border); border-radius: 32px; outline: none; }
+    .input-wrap input::placeholder { color: var(--text-muted); }
+    .input-wrap input:focus { border-color: var(--navy); box-shadow: 0 0 0 4px var(--focus-ring); }
     .toggle-eye { position: absolute; right: 18px; top: 50%; transform: translateY(-50%);
-                  background: none; border: 0; cursor: pointer; color: #4a5565; padding: 4px; }
+                  background: none; border: 0; cursor: pointer; color: var(--text-muted); padding: 4px; }
 
     .btn-login { width: 100%; height: 66px; margin-top: 8px; border: 0; border-radius: 33px; cursor: pointer;
-                 background: #e8194b; color: #fff; font-family: inherit; font-size: 20px; font-weight: 600;
-                 box-shadow: 0 6px 16px rgba(232, 25, 75, .25); }
-    .btn-login:hover { background: #d0123f; }
+                 background: var(--primary); color: var(--white); font-family: inherit; font-size: 20px; font-weight: 600;
+                 box-shadow: 0 6px 16px rgba(var(--primary-rgb), .25); }
+    .btn-login:hover { background: var(--primary-hover); }
 
     .info-box { display: flex; align-items: center; gap: 20px; margin-top: 34px; padding: 24px 28px;
-                background: #dbe6f1; border-radius: 12px; color: #0c2a4a; }
+                background: var(--info-bg); border-radius: 12px; color: var(--text); }
+    .info-box svg { flex-shrink: 0; color: var(--info); }
     .info-box strong { display: block; font-size: 19px; font-weight: 600; margin-bottom: 4px; }
-    .info-box span { color: #5b6878; font-size: 15px; }
+    .info-box span { color: var(--text-muted); font-size: 15px; }
 
     .msg { padding: 12px 18px; border-radius: 12px; margin-bottom: 18px; font-size: 15px; }
-    .msg-error { background: #fdecef; color: #c0123c; }
-    .msg-info { background: #dbe6f1; color: #0c2a4a; }
+    .msg-error { background: var(--error-bg); color: var(--error); }
+    .msg-info { background: var(--info-bg); color: var(--text); }
 
     @media (max-width: 900px) {
         .login-card { grid-template-columns: 1fr; }
@@ -73,7 +69,7 @@
         <!-- Right: login form -->
         <div class="login-form">
             <h2>Welcome Back</h2>
-            <p class="hint">Log in to your student account</p>
+            <p class="hint">Log in to your account</p>
 
             @if (session('info'))
                 <div class="msg msg-info">{{ session('info') }}</div>
@@ -108,7 +104,7 @@
             </form>
 
             <div class="info-box">
-                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#0e3466" stroke-width="2" stroke-linecap="round">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
                     <rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>
                     <path d="M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01"/>
                 </svg>

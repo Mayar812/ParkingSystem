@@ -13,7 +13,7 @@ Route::get('/', function () {
 // UI 01 - Log-in (FR-01)
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
-    Route::post('/login', [AuthController::class, 'login']);
+    Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:5,1');
 });
 
 // Logged-in pages (NFR-03)

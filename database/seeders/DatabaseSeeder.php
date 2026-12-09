@@ -46,20 +46,20 @@ class DatabaseSeeder extends Seeder
 
             for ($n = 1; $n <= $count; $n++) {
                 ParkingSpace::create([
-                    'space_number' => $letter . str_pad($n, 2, '0', STR_PAD_LEFT),
+                    'space_number' => $letter . '-' . str_pad($n, 2, '0', STR_PAD_LEFT),   // e.g. A-01
                     'lot_id' => $lot->lot_id,
                     'managed_by' => $admin->user_id,
                 ]);
             }
         }
 
-        // Spaces under maintenance: C04 and most of Lot D (so Lot D shows Low Availability)
-        ParkingSpace::where('space_number', 'C04')
-            ->orWhereBetween('space_number', ['D05', 'D34'])
+        // Spaces under maintenance: C-04 and most of Lot D (so Lot D shows Low Availability)
+        ParkingSpace::where('space_number', 'C-04')
+            ->orWhereBetween('space_number', ['D-05', 'D-34'])
             ->update(['is_unavailable' => true]);
 
-        // Reservations today: student1 has C18 (Confirmed), student2 has B05 (Checked In)
-        foreach (['C18' => 'Confirmed', 'B05' => 'Checked In'] as $number => $status) {
+        // Reservations today: student1 has C-18 (Confirmed), student2 has B-05 (Checked In)
+        foreach (['C-18' => 'Confirmed', 'B-05' => 'Checked In'] as $number => $status) {
             $student = $students->shift();
             Reservation::create([
                 'student_id' => $student->user_id,
