@@ -1,0 +1,53 @@
+/* LIMU Design System v1.2: shared colours and base styles for every page.
+   Use these variables in page styles; do not type hex colours in the views. */
+:root {
+    /* Navy (sidebar, active items, focus) */
+    --navy: #0B335F;
+    --navy-rgb: 11, 51, 95;
+    --navy-dark: #06182B;
+    --navy-active: #134272;
+    --navy-light: #D9E4F1;
+    --nav-text: rgba(255, 255, 255, .75);
+    --nav-hover: rgba(255, 255, 255, .08);
+    --white: #FFFFFF;
+
+    /* Main buttons: LIMU primary red */
+    --primary: #EC1847;
+    --primary-rgb: 236, 24, 71;
+    --primary-hover: #C81139;
+    --blue: #1D6FCC;
+
+    /* Text and surfaces */
+    --text: #003049;
+    --text-muted: #6B7280;
+    --bg: #F5F6F8;
+    --card: #FFFFFF;
+    --border: #E2E5EA;
+    --input-border: #C7CCD4;
+    --focus-ring: #D9E4F1;
+
+    /* Status colours (text on background) */
+    --success: #1E8E4F;
+    --success-bg: #DEF3E6;
+    --warning: #B8860B;
+    --warning-bg: #FBF0D6;
+    --error: #EC1847;
+    --error-bg: #FDD8DF;
+    --info: #1D6FCC;
+    --info-bg: #DDEBFB;
+
+    --shadow-card: 0 4px 16px rgba(var(--navy-rgb), .08);
+}
+
+* { box-sizing: border-box; }
+
+/* Wrap every table in this so it scrolls sideways on small screens */
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.table-scroll table { min-width: 440px; }
+
+body {
+    margin: 0;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    color: var(--text);
+    background: var(--bg);
+}
