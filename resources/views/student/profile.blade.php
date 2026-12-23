@@ -4,22 +4,39 @@
 
 @section('page')
 <style>
-    .pf-title { font-size: 36px; font-weight: 700; margin: 0 0 6px; color: var(--on-surface, #003049); }
-    .pf-sub { color: #5b6878; font-size: 18px; margin: 0 0 22px; }
-    .pf-box { background: #fff; border: 1px solid #e1e6ec; border-radius: 14px; padding: 30px;
-              box-shadow: 0 4px 14px rgba(0,48,73,.06); max-width: 760px; }
+    /* LIMU Design System: colours come from public/css/limu.css */
+    .pf-title { font-size: 28px; font-weight: 800; margin: 0 0 6px; color: var(--text); }
+    .pf-sub { color: var(--text-muted); font-size: 18px; margin: 0 0 22px; }
+    .pf-box { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 30px;
+              box-shadow: var(--shadow-card); max-width: 760px; }
     .pf-head { display: flex; align-items: center; gap: 22px; margin-bottom: 26px; }
-    .pf-avatar { width: 84px; height: 84px; border-radius: 50%; background: #d9e4f0; color: var(--secondary, #0B335F);
+    .pf-avatar { width: 84px; height: 84px; border-radius: 50%; background: var(--navy-light); color: var(--navy); flex-shrink: 0;
                  display: flex; align-items: center; justify-content: center; }
-    .pf-head h2 { margin: 0 0 4px; font-size: 26px; color: var(--on-surface, #003049); }
-    .pf-head span { color: #5b6878; font-size: 17px; }
-    .pf-row { display: grid; grid-template-columns: 180px 1fr; padding: 14px 0; border-top: 1px solid #e1e6ec; font-size: 18px; }
-    .pf-row span { color: #5b6878; }
+    .pf-head h2 { margin: 0 0 4px; font-size: 20px; font-weight: 700; color: var(--text); }
+    .pf-head span { color: var(--text-muted); font-size: 15px; }
+    .pf-row { display: grid; grid-template-columns: 180px 1fr; padding: 14px 0; border-top: 1px solid var(--border); font-size: 16px; }
+    .pf-row span { color: var(--text-muted); }
+    .pf-row strong { color: var(--text); overflow-wrap: anywhere; }
     .pf-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 24px; }
-    .pf-stat { background: #f5f6f8; border-radius: 12px; padding: 18px; text-align: center; }
-    .pf-stat b { display: block; font-size: 30px; color: var(--on-surface, #003049); }
-    .pf-stat small { color: #5b6878; font-size: 15px; }
-    @media (max-width: 700px) { .pf-row { grid-template-columns: 1fr; } .pf-stats { grid-template-columns: 1fr; } }
+    .pf-stat { background: var(--bg); border-radius: 12px; padding: 18px; text-align: center; }
+    .pf-stat b { display: block; font-size: 28px; font-weight: 800; color: var(--text); }
+    .pf-stat small { color: var(--text-muted); font-size: 14px; }
+
+    /* ================= Phone view (under 1000px), same sizes as the Dashboard ================= */
+    @media (max-width: 1000px) {
+        .pf-title { font-size: 22px; }
+        .pf-sub { font-size: 13px; margin-bottom: 14px; }
+        .pf-box { padding: 16px; }
+        .pf-head { gap: 14px; margin-bottom: 16px; }
+        .pf-avatar { width: 56px; height: 56px; }
+        .pf-avatar svg { width: 28px; height: 28px; }
+        .pf-head h2 { font-size: 16px; }
+        .pf-row { font-size: 14px; padding: 10px 0; }
+        .pf-stat { padding: 12px; }
+        .pf-stat b { font-size: 22px; }
+        .pf-stat small { font-size: 12px; }
+    }
+    @media (max-width: 700px) { .pf-row { grid-template-columns: 1fr; gap: 2px; } .pf-stats { grid-template-columns: 1fr; } }
 </style>
 
 <h1 class="pf-title">My Profile</h1>

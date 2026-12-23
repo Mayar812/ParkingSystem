@@ -224,6 +224,8 @@ class StudentController extends Controller
     public function checkOut(Request $request, Reservation $reservation)
     {
         $this->authorizeOwner($request, $reservation);
+        $this->refreshStatuses();
+        $reservation->refresh();
 
         if ($reservation->status !== 'Checked In') {
             return back()->withErrors(['reservation' => 'You can only check out after checking in.']);
@@ -238,7 +240,12 @@ class StudentController extends Controller
     public function cancel(Request $request, Reservation $reservation)
     {
         $this->authorizeOwner($request, $reservation);
+        $this->refreshStatuses();      // past the 15 minutes it is Expired, not Cancelled
+        $reservation->refresh();
 
+        if ($reservation->status === 'Expired') {
+            return back()->withErrors(['reservation' => 'This reservation already expired, so there is nothing to cancel.']);
+        }
         if ($reservation->status !== 'Confirmed') {
             return back()->withErrors(['reservation' => 'Only a confirmed reservation can be cancelled.']);
         }

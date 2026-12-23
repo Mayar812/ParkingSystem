@@ -4,46 +4,71 @@
 
 @section('page')
 <style>
-    .rp-title { font-size: 36px; font-weight: 700; margin: 0 0 6px; color: var(--on-surface, #003049); }
-    .rp-sub { color: #5b6878; font-size: 18px; margin: 0 0 22px; }
+    /* LIMU Design System: colours come from public/css/limu.css */
+    .rp-title { font-size: 28px; font-weight: 800; margin: 0 0 6px; color: var(--text); }
+    .rp-sub { color: var(--text-muted); font-size: 18px; margin: 0 0 22px; }
     .rp-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 26px; align-items: start; }
-    .rp-box { background: #fff; border: 1px solid #e1e6ec; border-radius: 14px; padding: 26px;
-              box-shadow: 0 4px 14px rgba(0,48,73,.06); }
-    .rp-label { display: block; font-size: 19px; font-weight: 600; margin: 0 0 10px; color: var(--on-surface, #003049); }
-    .rp-select { width: 100%; height: 58px; padding: 0 52px 0 22px; margin-bottom: 24px; cursor: pointer;
-                 border: 2px solid #e1e6ec; border-radius: 29px; font-family: inherit; font-size: 18px;
-                 color: var(--on-surface, #003049); appearance: none; -webkit-appearance: none;
-                 background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23003049' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 22px center; }
-    .rp-select:hover, .rp-select:focus { border-color: var(--secondary, #0B335F); outline: none; }
+    .rp-box { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 26px;
+              box-shadow: var(--shadow-card); }
+    .rp-label { display: block; font-size: 16px; font-weight: 600; margin: 0 0 10px; color: var(--text); }
+    .rp-select { width: 100%; height: 52px; padding: 0 52px 0 22px; margin-bottom: 24px; cursor: pointer;
+                 border: 1.5px solid var(--input-border); border-radius: 999px; font-family: inherit; font-size: 16px;
+                 color: var(--text); appearance: none; -webkit-appearance: none; transition: border-color .2s ease, box-shadow .2s ease;
+                 background: var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23003049' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 22px center; }
+    .rp-select:hover { border-color: var(--navy); }
+    .rp-select:focus { border-color: var(--navy); box-shadow: 0 0 0 4px var(--focus-ring); outline: none; }
 
-    .rp-info { display: flex; gap: 14px; background: #dbe6f1; border-radius: 12px; padding: 20px 22px; margin-bottom: 24px; }
-    .rp-info strong { display: block; font-size: 19px; margin-bottom: 8px; color: var(--on-surface, #003049); }
-    .rp-info ul { margin: 0; padding-left: 18px; color: #2f4256; font-size: 16px; line-height: 1.6; }
+    /* Shown only when JavaScript is off: applies the chosen lot / space */
+    .rp-apply { display: block; width: 100%; height: 44px; margin: -12px 0 24px; border: 1.5px solid var(--border);
+                border-radius: 999px; background: var(--card); color: var(--navy); font-family: inherit; font-size: 15px;
+                font-weight: 600; cursor: pointer; }
 
-    .rp-btn { width: 100%; height: 64px; border: 0; border-radius: 32px; cursor: pointer;
-              background: var(--primary, #EC1847); color: #fff; font-family: inherit; font-size: 20px; font-weight: 600;
-              box-shadow: 0 6px 16px rgba(236,24,71,.25); transition: all .2s; }
-    .rp-btn:hover { filter: brightness(.93); transform: translateY(-2px); }
-    .rp-btn:disabled { background: #c9d3dc; box-shadow: none; cursor: not-allowed; transform: none; }
+    .rp-info { display: flex; gap: 14px; background: var(--info-bg); border-radius: 12px; padding: 20px 22px; margin-bottom: 24px; }
+    .rp-info svg { flex-shrink: 0; color: var(--navy); }
+    .rp-info strong { display: block; font-size: 17px; margin-bottom: 8px; color: var(--text); }
+    .rp-info ul { margin: 0; padding-left: 18px; color: var(--text); font-size: 15px; line-height: 1.6; }
 
-    .rp-side h2 { font-size: 24px; margin: 0 0 18px; color: var(--on-surface, #003049); }
+    .rp-btn { width: 100%; height: 56px; border: 0; border-radius: 999px; cursor: pointer;
+              background: var(--primary); color: var(--white); font-family: inherit; font-size: 18px; font-weight: 600;
+              box-shadow: 0 6px 16px rgba(var(--primary-rgb), .25); transition: all .2s ease; }
+    .rp-btn:hover { background: var(--primary-hover); transform: translateY(-2px); }
+    .rp-btn:focus-visible { outline: none; box-shadow: 0 0 0 4px var(--focus-ring); }
+    .rp-btn:disabled { background: var(--input-border); box-shadow: none; cursor: not-allowed; transform: none; }
+
+    .rp-side h2 { font-size: 20px; font-weight: 700; margin: 0 0 18px; color: var(--text); }
     .rp-bay { border-radius: 12px; overflow: hidden; margin-bottom: 18px; }
     .rp-bay svg { display: block; width: 100%; height: auto; }
-    .rp-row { display: flex; align-items: center; gap: 16px; padding: 12px 4px; font-size: 18px; color: var(--on-surface, #003049); }
-    .rp-row svg { flex-shrink: 0; color: #5b6878; }
-    .rp-ok { color: var(--success, #1E8E4F); }
-    .rp-bad { color: var(--primary, #EC1847); }
-    .rp-note { color: #5b6878; font-size: 15px; margin: 12px 4px 0; }
+    .rp-row { display: flex; align-items: center; gap: 16px; padding: 12px 4px; font-size: 16px; color: var(--text); }
+    .rp-row svg { flex-shrink: 0; color: var(--text-muted); }
+    .rp-ok { color: var(--success); }
+    .rp-bad { color: var(--error); }
+    .rp-row.rp-ok svg, .rp-row.rp-bad svg { color: currentColor; }
+    .rp-note { color: var(--text-muted); font-size: 14px; margin: 12px 4px 0; }
 
-    .msg { padding: 14px 18px; border-radius: 12px; margin-bottom: 18px; font-size: 16px; }
-    .msg-error { background: #fdecef; color: #c0123c; }
+    .msg { padding: 14px 18px; border-radius: 12px; margin-bottom: 18px; font-size: 15px; }
+    .msg-error { background: var(--error-bg); color: var(--error); }
     .rp-active { text-align: center; padding: 40px 26px; }
-    .rp-active h2 { margin: 0 0 10px; color: var(--on-surface, #003049); }
-    .rp-active p { color: #5b6878; font-size: 17px; margin: 0 0 24px; }
-    .rp-link { display: inline-block; padding: 16px 36px; border-radius: 30px; text-decoration: none;
-               background: var(--primary, #EC1847); color: #fff; font-weight: 600; font-size: 18px; }
+    .rp-active h2 { font-size: 20px; font-weight: 700; margin: 0 0 10px; color: var(--text); }
+    .rp-active p { color: var(--text-muted); font-size: 16px; margin: 0 0 24px; }
+    .rp-link { display: inline-block; padding: 14px 36px; border-radius: 999px; text-decoration: none;
+               background: var(--primary); color: var(--white); font-weight: 600; font-size: 16px; transition: background .2s ease; }
+    .rp-link:hover { background: var(--primary-hover); }
 
-    @media (max-width: 1000px) { .rp-grid { grid-template-columns: 1fr; } }
+    /* ================= Phone view (under 1000px), same sizes as the Dashboard ================= */
+    @media (max-width: 1000px) {
+        .rp-grid { grid-template-columns: 1fr; gap: 16px; }
+        .rp-title { font-size: 22px; }
+        .rp-sub { font-size: 13px; margin-bottom: 14px; }
+        .rp-box { padding: 16px; }
+        .rp-label { font-size: 14px; margin-bottom: 8px; }
+        .rp-select { height: 44px; font-size: 14px; margin-bottom: 16px; }
+        .rp-info { padding: 12px 14px; margin-bottom: 16px; }
+        .rp-info strong { font-size: 14px; }
+        .rp-info ul { font-size: 13px; }
+        .rp-btn { height: 48px; font-size: 16px; }
+        .rp-side h2 { font-size: 16px; margin-bottom: 12px; }
+        .rp-row { font-size: 14px; padding: 8px 4px; }
+    }
 </style>
 
 <h1 class="rp-title">Reserve Parking Space</h1>
@@ -83,10 +108,11 @@
                     <option value="">No available spaces in this lot</option>
                 @endforelse
             </select>
+            <noscript><button type="submit" class="rp-apply">Show this space</button></noscript>
         </form>
 
         <div class="rp-info">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0B335F" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 7v10"/></svg>
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 7v10"/></svg>
             <div>
                 <strong>Same-Day Reservation Only</strong>
                 <ul>
@@ -121,7 +147,7 @@
                         <rect y="34" width="400" height="6" fill="#c9c9c9"/>
                         <polygon points="70,40 84,40 30,180 8,180" fill="#f4f4f4"/>
                         <polygon points="316,40 330,40 392,180 370,180" fill="#f4f4f4"/>
-                        <text x="200" y="150" text-anchor="middle" font-family="Arial" font-weight="bold"
+                        <text x="200" y="150" text-anchor="middle" font-weight="bold"
                               font-size="56" fill="#f4f4f4" opacity=".92">{{ $selected->space_number }}</text>
                     </svg>
                 </div>

@@ -4,64 +4,93 @@
 
 @section('page')
 <style>
-    .mr-title { font-size: 36px; font-weight: 700; margin: 0 0 6px; color: var(--on-surface, #003049); }
-    .mr-sub { color: #5b6878; font-size: 18px; margin: 0 0 22px; }
-    .mr-box { background: #fff; border: 1px solid #e1e6ec; border-radius: 14px; padding: 28px 30px;
-              box-shadow: 0 4px 14px rgba(0,48,73,.06); margin-bottom: 22px; }
+    /* LIMU Design System: colours come from public/css/limu.css */
+    .mr-title { font-size: 28px; font-weight: 800; margin: 0 0 6px; color: var(--text); }
+    .mr-sub { color: var(--text-muted); font-size: 18px; margin: 0 0 22px; }
+    .mr-box { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 28px 30px;
+              box-shadow: var(--shadow-card); margin-bottom: 22px; }
     .mr-top { display: grid; grid-template-columns: auto 1fr 320px; gap: 30px; align-items: start; }
-    .mr-car { width: 92px; height: 92px; border-radius: 12px; background: var(--success, #1E8E4F); color: #fff;
+    .mr-car { width: 92px; height: 92px; border-radius: 12px; background: var(--success); color: var(--white);
               display: flex; align-items: center; justify-content: center; }
     .mr-head { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin-bottom: 10px; }
-    .mr-head h2 { font-size: 24px; margin: 0; color: var(--on-surface, #003049); }
-    .badge { padding: 6px 16px; border-radius: 20px; font-weight: 600; font-size: 17px; background: #e3f3e8; color: var(--success, #1E8E4F); }
-    .mr-row { display: grid; grid-template-columns: 30px 150px 1fr; align-items: center; padding: 9px 0; font-size: 18px; }
-    .mr-row svg { color: #5b6878; }
-    .mr-row span { color: #5b6878; }
-    .mr-row strong { color: var(--on-surface, #003049); }
+    .mr-head h2 { font-size: 20px; font-weight: 700; margin: 0; color: var(--text); }
+    /* Status badge: same colours as the Student Dashboard */
+    .badge { padding: 6px 16px; border-radius: 999px; font-weight: 600; font-size: 15px; }
+    .badge-confirmed { background: var(--success-bg); color: var(--success); }
+    .badge-checked { background: var(--navy-light); color: var(--navy); }
+    .mr-row { display: grid; grid-template-columns: 30px 150px 1fr; align-items: center; padding: 9px 0; font-size: 16px; }
+    .mr-row svg { color: var(--text-muted); }
+    .mr-row span { color: var(--text-muted); }
+    .mr-row strong { color: var(--text); }
 
     .mr-timer { border-radius: 14px; padding: 22px; text-align: center; }
-    .mr-timer.pink { background: #fde7ea; }
-    .mr-timer.green { background: #e3f3e8; }
-    .mr-timer .when { display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 17px; font-weight: 500; margin-bottom: 10px; }
-    .mr-timer.pink .when { color: #9b0f2e; }
-    .mr-timer.green .when { color: var(--success, #1E8E4F); }
+    .mr-timer.pink { background: var(--error-bg); }
+    .mr-timer.green { background: var(--success-bg); }
+    .mr-timer .when { display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 16px; font-weight: 600; margin-bottom: 10px; }
+    .mr-timer.pink .when { color: var(--error); }
+    .mr-timer.green .when { color: var(--success); }
     .clock { display: flex; justify-content: center; align-items: flex-start; gap: 10px; }
-    .clock .num { font-size: 48px; font-weight: 800; color: #111; line-height: 1; }
-    .clock .lbl { font-size: 16px; color: var(--on-surface, #003049); margin-top: 6px; }
-    .clock .colon { font-size: 44px; font-weight: 800; line-height: 1; }
-    .parked { font-size: 44px; font-weight: 800; color: var(--on-surface, #003049); margin: 6px 0; }
-    .mr-timer small { display: block; margin-top: 14px; font-size: 14px; color: #6b4a52; }
-    .mr-timer.green small { color: #2f5d40; }
+    .clock .num { font-size: 48px; font-weight: 800; color: var(--text); line-height: 1; }
+    .clock .lbl { font-size: 14px; color: var(--text-muted); margin-top: 6px; }
+    .clock .colon { font-size: 44px; font-weight: 800; line-height: 1; color: var(--text); }
+    .parked { font-size: 40px; font-weight: 800; color: var(--text); margin: 6px 0; }
+    .mr-timer small { display: block; margin-top: 14px; font-size: 13px; color: var(--text-muted); }
 
-    .mr-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 30px; }
+    .mr-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 30px; }
     .mr-actions.one { grid-template-columns: 1fr; }
     .mr-actions form { margin: 0; }
-    .btn-red, .btn-outline { width: 100%; height: 66px; border-radius: 33px; cursor: pointer; font-family: inherit;
-                             font-size: 21px; font-weight: 600; display: flex; align-items: center; justify-content: center;
-                             gap: 14px; transition: all .2s; }
-    .btn-red { background: var(--primary, #EC1847); color: #fff; border: 0; box-shadow: 0 6px 16px rgba(236,24,71,.25); }
-    .btn-red:hover { filter: brightness(.93); transform: translateY(-2px); }
-    .btn-outline { background: #fff; color: var(--primary, #EC1847); border: 2px solid var(--primary, #EC1847); }
-    .btn-outline:hover { background: #fdecef; }
+    .btn-red, .btn-outline { width: 100%; height: 56px; border-radius: 999px; cursor: pointer; font-family: inherit;
+                             font-size: 18px; font-weight: 600; display: flex; align-items: center; justify-content: center;
+                             gap: 12px; transition: all .2s ease; }
+    .btn-red { background: var(--primary); color: var(--white); border: 0; box-shadow: 0 6px 16px rgba(var(--primary-rgb), .25); }
+    .btn-red:hover { background: var(--primary-hover); transform: translateY(-2px); }
+    .btn-outline { background: var(--card); color: var(--error); border: 1.5px solid var(--error); }
+    .btn-outline:hover { background: var(--error-bg); }
+    .btn-red:focus-visible, .btn-outline:focus-visible { outline: none; box-shadow: 0 0 0 4px var(--focus-ring); }
 
-    .mr-important { display: flex; align-items: center; gap: 22px; background: #dbe6f1; border-radius: 12px; padding: 20px 30px; }
-    .mr-important strong { display: block; font-size: 20px; color: var(--on-surface, #003049); margin-bottom: 4px; }
-    .mr-important span { color: #2f4256; font-size: 17px; }
+    .mr-important { display: flex; align-items: center; gap: 22px; background: var(--info-bg); border-radius: 12px; padding: 20px 30px; }
+    .mr-important svg { flex-shrink: 0; color: var(--navy); }
+    .mr-important strong { display: block; font-size: 17px; color: var(--text); margin-bottom: 4px; }
+    .mr-important span { color: var(--text); font-size: 15px; }
 
-    .msg { padding: 14px 18px; border-radius: 12px; margin-bottom: 18px; font-size: 16px; }
-    .msg-success { background: #e3f3e8; color: var(--success, #1E8E4F); }
-    .msg-error { background: #fdecef; color: #c0123c; }
+    .msg { padding: 14px 18px; border-radius: 12px; margin-bottom: 18px; font-size: 15px; }
+    .msg-success { background: var(--success-bg); color: var(--success); }
+    .msg-error { background: var(--error-bg); color: var(--error); }
 
     .mr-empty { text-align: center; padding: 46px 26px; }
-    .mr-empty h2 { margin: 0 0 10px; color: var(--on-surface, #003049); }
-    .mr-empty p { color: #5b6878; font-size: 17px; margin: 0 0 24px; }
-    .mr-empty a { display: inline-block; padding: 16px 40px; border-radius: 30px; text-decoration: none;
-                  background: var(--primary, #EC1847); color: #fff; font-weight: 600; font-size: 18px; }
+    .mr-empty h2 { font-size: 20px; font-weight: 700; margin: 0 0 10px; color: var(--text); }
+    .mr-empty p { color: var(--text-muted); font-size: 16px; margin: 0 0 24px; }
+    .mr-empty a { display: inline-block; padding: 14px 40px; border-radius: 999px; text-decoration: none;
+                  background: var(--primary); color: var(--white); font-weight: 600; font-size: 16px; transition: background .2s ease; }
+    .mr-empty a:hover { background: var(--primary-hover); }
 
     @media (max-width: 1100px) {
         .mr-top { grid-template-columns: 1fr; }
         .mr-actions { grid-template-columns: 1fr; gap: 16px; }
-        .mr-row { grid-template-columns: 30px 130px 1fr; font-size: 16px; }
+        .mr-row { grid-template-columns: 30px 130px 1fr; }
+    }
+
+    /* ================= Phone view (under 1000px), same sizes as the Dashboard ================= */
+    @media (max-width: 1000px) {
+        .mr-title { font-size: 22px; }
+        .mr-sub { font-size: 13px; margin-bottom: 14px; }
+        .mr-box { padding: 16px; }
+        .mr-top { gap: 16px; }
+        .mr-car { width: 56px; height: 56px; }
+        .mr-car svg { width: 30px; height: 30px; }
+        .mr-head h2 { font-size: 16px; }
+        .badge { font-size: 12px; padding: 4px 10px; }
+        .mr-row { font-size: 14px; padding: 6px 0; }
+        .clock .num { font-size: 40px; }
+        .clock .colon { font-size: 36px; }
+        .parked { font-size: 32px; }
+        .mr-actions { margin-top: 20px; }
+        .btn-red, .btn-outline { height: 48px; font-size: 16px; }
+        .mr-important { gap: 12px; padding: 12px 14px; }
+        .mr-important svg { width: 22px; height: 22px; }
+        .mr-important strong { font-size: 14px; }
+        .mr-important span { font-size: 13px; }
+        .mr-empty { padding: 28px 16px; }
     }
 </style>
 
@@ -88,7 +117,7 @@
             <div>
                 <div class="mr-head">
                     <h2>Current Reservation</h2>
-                    <span class="badge">{{ $reservation->status }}</span>
+                    <span class="badge {{ $checkedIn ? 'badge-checked' : 'badge-confirmed' }}">{{ $reservation->status }}</span>
                 </div>
                 <div class="mr-row">
                     <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
@@ -167,7 +196,7 @@
     </div>
 
     <div class="mr-important">
-        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#0B335F" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 11v6M12 7.5v.5"/></svg>
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 11v6M12 7.5v.5"/></svg>
         <div>
             <strong>Important</strong>
             <span>
@@ -218,7 +247,7 @@
     </div>
 
     <div class="mr-important">
-        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#0B335F" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 11v6M12 7.5v.5"/></svg>
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 11v6M12 7.5v.5"/></svg>
         <div>
             <strong>Important</strong>
             <span>Reservations are for today only, and you can hold one reservation at a time.</span>
