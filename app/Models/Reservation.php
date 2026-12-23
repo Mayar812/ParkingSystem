@@ -58,9 +58,9 @@ class Reservation extends Model
             ->update(['status' => 'Expired']);
     }
 
-    // Reservations are for one day only: anyone still Checked In from an earlier day is
-    // checked out at the end of that day (23:59:59). Today's parked cars are not touched.
-    public static function completeCheckedIn(): int
+    // End of day: anyone still Checked In from an earlier day is checked out at the end of
+    // that day (23:59:59). Today's parked cars are not touched.
+    public static function closePreviousDays(): int
     {
         return static::where('status', 'Checked In')
             ->where('reservation_date', '<', today()->toDateString())
@@ -70,11 +70,11 @@ class Reservation extends Model
             ]);
     }
 
-    // Run both clean-ups. Called on every admin and student page, so the data is right
+    // Run both clean-ups. Called when admin pages load, so the data is right
     // even when the scheduler (`php artisan schedule:work`) is not running.
     public static function tidyUp(): void
     {
         static::expireOverdue();
-        static::completeCheckedIn();
+        static::closePreviousDays();
     }
 }

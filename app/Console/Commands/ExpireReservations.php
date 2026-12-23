@@ -5,17 +5,18 @@ namespace App\Console\Commands;
 use App\Models\Reservation;
 use Illuminate\Console\Command;
 
-// FR-10, NFR-08: Confirmed reservations past their check-in deadline become Expired
 class ExpireReservations extends Command
 {
     protected $signature = 'reservations:expire';
 
-    protected $description = 'Expire reservations that were not checked in within 15 minutes';
+    protected $description = 'Expire reservations not checked in within 15 minutes, and complete reservations from earlier days';
 
     public function handle(): int
     {
-        $count = Reservation::expireOverdue();
-        $this->info("{$count} reservation(s) expired.");
+        $expired = Reservation::expireOverdue();       // FR-10, NFR-08
+        $closed = Reservation::closePreviousDays();    // end of day
+
+        $this->info("Expired: {$expired}, completed from earlier days: {$closed}");
 
         return self::SUCCESS;
     }

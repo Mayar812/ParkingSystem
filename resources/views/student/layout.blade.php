@@ -165,6 +165,9 @@
     $pageName = match (true) {
         request()->routeIs('student.dashboard') => 'Dashboard',
         request()->routeIs('student.find-parking') => 'Find Parking',
+        request()->routeIs('student.reserve') => 'Reserve Parking',
+        request()->routeIs('student.reservation') => 'My Reservation',
+        request()->routeIs('student.profile') => 'My Profile',
         request()->routeIs('admin.dashboard') => 'Parking Spaces',
         request()->routeIs('admin.reservations') => 'Reservations',
         request()->routeIs('admin.statistics') => 'Statistics',
@@ -206,11 +209,11 @@
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg>
             <span class="label">Dashboard</span>
         </a>
-        <a href="{{ route('student.find-parking') }}" data-tip="Find Parking" class="{{ request()->routeIs('student.find-parking') ? 'active' : '' }}">
+        <a href="{{ route('student.find-parking') }}" data-tip="Find Parking" class="{{ request()->routeIs('student.find-parking', 'student.reserve') ? 'active' : '' }}">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8"/></svg>
             <span class="label">Find Parking</span>
         </a>
-        <a href="#" data-tip="My Reservation">
+        <a href="{{ route('student.reservation') }}" data-tip="My Reservation" class="{{ request()->routeIs('student.reservation') ? 'active' : '' }}">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
             <span class="label">My Reservation</span>
         </a>
@@ -247,11 +250,13 @@
                         <span class="email">{{ $authUser->email }}</span>
                     </div>
                 </div>
-                <a href="#">
+                @unless ($isAdmin)
+                <a href="{{ route('student.profile') }}">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-4.4 0-8 2.2-8 5v3h16v-3c0-2.8-3.6-5-8-5z"/></svg>
                     My Profile
                 </a>
                 <div class="divider" role="separator"></div>
+                @endunless
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
                     <button type="submit" class="logout-item">
