@@ -40,6 +40,10 @@
     .st-amber { color: var(--warning); } .st-amber .dot { background: var(--warning); }
     .st-red   { color: var(--error); }   .st-red .dot { background: var(--error); }
 
+    /* Lot name opens the Reserve page with that lot selected */
+    .fp-lot { color: inherit; text-decoration: none; }
+    .fp-lot:hover { color: var(--navy); text-decoration: underline; }
+
     .results { margin-top: 30px; }
     .results h2 { font-size: 22px; margin: 0 0 14px; }
     .space-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 14px; }
@@ -50,6 +54,12 @@
     .badge.Reserved { background: var(--warning-bg); color: var(--warning); }
     .badge.Unavailable { background: var(--error-bg); color: var(--error); }
     .empty { text-align: center; color: var(--text-muted); padding: 26px; }
+
+    /* Reserve button on available spaces (FR-04) */
+    .fp-reserve { display: block; margin-top: 12px; padding: 10px; border-radius: 999px; text-align: center;
+                  background: var(--primary); color: var(--white); text-decoration: none; font-weight: 600; font-size: 14px;
+                  transition: background .2s ease; }
+    .fp-reserve:hover { background: var(--primary-hover); }
 
     @media (max-width: 1000px) { .grid-2 { grid-template-columns: 1fr; } }
 
@@ -103,6 +113,8 @@
                               background: var(--success-bg); color: var(--success); }
         .lot-row .lot-badge.low { background: var(--warning-bg); color: var(--warning); }
         .lot-list .empty { margin: 0; font-size: 13px; }
+
+        .fp-reserve { padding: 8px; font-size: 13px; }
     }
 </style>
 
@@ -215,7 +227,7 @@
             @forelse ($lots as $lot)
                 @php [$label, $class] = $statusOf($lot); @endphp
                 <tr>
-                    <td class="lot">{{ $lot->lot_name }}</td>
+                    <td class="lot"><a href="{{ route('student.reserve', ['lot' => $lot->lot_id]) }}" class="fp-lot">{{ $lot->lot_name }}</a></td>
                     <td>{{ $lot->total }}</td>
                     <td class="num">{{ $lot->available }}</td>
                     <td class="{{ $class }}"><span class="dot"></span>{{ $label }}</td>
@@ -233,7 +245,7 @@
         @forelse ($phoneLots as $lot)
             <div class="lot-row">
                 <div>
-                    <strong>{{ $lot->lot_name }}</strong>
+                    <strong><a href="{{ route('student.reserve', ['lot' => $lot->lot_id]) }}" class="fp-lot">{{ $lot->lot_name }}</a></strong>
                     <span>{{ $lot->available }} of {{ $lot->total }} spaces free</span>
                 </div>
                 @if ($isLow($lot))
@@ -261,6 +273,9 @@
                         <div class="num">{{ $space->space_number }}</div>
                         <div class="lot-name">{{ $space->lot->lot_name }} · {{ $space->lot->campus }}</div>
                         <span class="badge {{ $space->status }}">{{ $space->status }}</span>
+                        @if ($space->status === 'Available')
+                            <a href="{{ route('student.reserve', ['space' => $space->space_id]) }}" class="fp-reserve">Reserve</a>
+                        @endif
                     </div>
                 @endforeach
             </div>

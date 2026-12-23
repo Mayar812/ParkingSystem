@@ -33,4 +33,20 @@ class Reservation extends Model
     {
         return $this->belongsTo(ParkingSpace::class, 'space_id', 'space_id');
     }
+
+    // FR-10: Confirmed reservations not checked in within 15 minutes become Expired
+    public static function expireOverdue(): int
+    {
+        return static::where('status', 'Confirmed')
+            ->where('check_in_deadline', '<', now())
+            ->update(['status' => 'Expired']);
+    }
+
+    // End of day: checked-in reservations from earlier days become Completed
+    public static function closePreviousDays(): int
+    {
+        return static::where('status', 'Checked In')
+            ->where('reservation_date', '<', today())
+            ->update(['status' => 'Completed', 'checked_out_at' => now()]);
+    }
 }
