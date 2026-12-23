@@ -157,6 +157,10 @@
     $nameParts = preg_split('/\s+/', trim($authUser->full_name));
     $initials = mb_strtoupper(mb_substr($nameParts[0], 0, 1) . (count($nameParts) > 1 ? mb_substr(end($nameParts), 0, 1) : ''));
 
+    // Students and administrators share this layout; the role picks the sidebar links
+    $isAdmin = $authUser->role === 'Administrator';
+    $homeRoute = $isAdmin ? 'admin.dashboard' : 'student.dashboard';
+
     // Page name for the phone header (same words as the sidebar links)
     $pageName = match (true) {
         request()->routeIs('student.dashboard') => 'Dashboard',
@@ -164,6 +168,9 @@
         request()->routeIs('student.reserve') => 'Reserve Parking',
         request()->routeIs('student.reservation') => 'My Reservation',
         request()->routeIs('student.profile') => 'My Profile',
+        request()->routeIs('admin.dashboard') => 'Parking Spaces',
+        request()->routeIs('admin.reservations') => 'Reservations',
+        request()->routeIs('admin.statistics') => 'Statistics',
         default => trim($__env->yieldContent('title')),
     };
 @endphp
@@ -175,7 +182,7 @@
 
 <aside class="sidebar" id="sidebar">
     <div class="sidebar-brand">
-        <a href="{{ route('student.dashboard') }}" class="brand-logo">
+        <a href="{{ route($homeRoute) }}" class="brand-logo">
             <img src="{{ asset('images/limu-logo.png') }}" alt="Libyan International University">
         </a>
         <button type="button" class="sidebar-close" aria-label="Close menu">
@@ -184,6 +191,20 @@
     </div>
 
     <nav class="nav">
+        @if ($isAdmin)
+        <a href="{{ route('admin.dashboard') }}" data-tip="Parking Spaces" class="{{ request()->routeIs('admin.dashboard', 'admin.spaces.*') ? 'active' : '' }}">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9.5 17V7h3.5a3 3 0 0 1 0 6H9.5"/></svg>
+            <span class="label">Parking Spaces</span>
+        </a>
+        <a href="{{ route('admin.reservations') }}" data-tip="Reservations" class="{{ request()->routeIs('admin.reservations') ? 'active' : '' }}">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h8M8 17.5h5"/></svg>
+            <span class="label">Reservations</span>
+        </a>
+        <a href="{{ route('admin.statistics') }}" data-tip="Statistics" class="{{ request()->routeIs('admin.statistics') ? 'active' : '' }}">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 20h16M7 16v-5M12 16V6M17 16v-8"/></svg>
+            <span class="label">Statistics</span>
+        </a>
+        @else
         <a href="{{ route('student.dashboard') }}" data-tip="Dashboard" class="{{ request()->routeIs('student.dashboard') ? 'active' : '' }}">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg>
             <span class="label">Dashboard</span>
@@ -196,6 +217,7 @@
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
             <span class="label">My Reservation</span>
         </a>
+        @endif
     </nav>
 </aside>
 
@@ -228,11 +250,13 @@
                         <span class="email">{{ $authUser->email }}</span>
                     </div>
                 </div>
+                @unless ($isAdmin)
                 <a href="{{ route('student.profile') }}">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-4.4 0-8 2.2-8 5v3h16v-3c0-2.8-3.6-5-8-5z"/></svg>
                     My Profile
                 </a>
                 <div class="divider" role="separator"></div>
+                @endunless
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
                     <button type="submit" class="logout-item">

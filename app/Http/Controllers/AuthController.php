@@ -27,16 +27,10 @@ class AuthController extends Controller
 
         $request->session()->regenerate();
 
-        // Admin dashboard is built in Week 3
-        if (Auth::user()->role === 'Administrator') {
-            Auth::logout();
-            $request->session()->invalidate();
-
-            return redirect()->route('login')
-                ->with('info', 'The administrator dashboard is planned for Week 3.');
-        }
-
-        return redirect()->route('student.dashboard');
+        // Role decides the dashboard
+        return Auth::user()->role === 'Administrator'
+            ? redirect()->route('admin.dashboard')
+            : redirect()->route('student.dashboard');
     }
 
     public function logout(Request $request)
