@@ -11,6 +11,12 @@ class StudentController extends Controller
 {
     private const ACTIVE = ['Confirmed', 'Checked In'];
 
+    public function __construct()
+    {
+        // Same clean-up as the admin pages, so a reservation from an earlier day never blocks a student
+        Reservation::tidyUp();
+    }
+
     // Student dashboard: today's overview (FR-02, FR-07, FR-09)
     public function dashboard(Request $request)
     {

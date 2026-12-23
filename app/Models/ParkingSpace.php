@@ -21,4 +21,20 @@ class ParkingSpace extends Model
     {
         return $this->hasMany(Reservation::class, 'space_id', 'space_id');
     }
+
+    public function activeReservation()
+    {
+        return $this->hasOne(Reservation::class, 'space_id', 'space_id')->whereIn('status', Reservation::ACTIVE);
+    }
+
+    // Availability is calculated, never stored
+    public function scopeAvailable($query)
+    {
+        return $query->where('is_unavailable', false)->whereDoesntHave('activeReservation');
+    }
+
+    public function scopeReserved($query)
+    {
+        return $query->whereHas('activeReservation');
+    }
 }
